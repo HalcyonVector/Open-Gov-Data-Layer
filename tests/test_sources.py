@@ -93,3 +93,50 @@ def test_eu_error_page_is_rejected():
 def test_unusable_bodies_are_rejected(body):
     with pytest.raises(SourceError):
         SOURCES["canada_recalls"].parse(body)
+
+
+def test_uk_fields_come_from_headings_in_the_text():
+    owlet, with_barcode, undated = load("uk_product_safety")
+    assert owlet.published_at == datetime(2026, 12, 23, tzinfo=UTC)
+    assert owlet.fields["brand"] == "Owlet"
+    assert owlet.fields["product_names"] == ["Owlet Baby Monitors OC1A, OC2A, and OC3A"]
+    assert owlet.fields["risk_level"] is None
+    assert owlet.fields["manufacturer_countries"] == []
+    assert owlet.fields["url"].startswith("https://www.gov.uk/product-safety-alerts-reports-recalls/")
+    assert len(with_barcode.fields["barcodes"][0]) == 13
+    assert undated.published_at is None and undated.fields["last_updated"]
+
+
+@pytest.mark.parametrize(("total", "fails"), [(2, False), (3, True)])
+def test_uk_pages_must_add_up(monkeypatch, total, fails):
+    monkeypatch.setattr("ogdl.sources.uk_product_safety.PAGE_SIZE", 1)
+
+    def respond(request):
+        start = int(request.url.params["start"])
+        results = [{"content_id": str(start), "link": "/x"}] if start < 2 else []
+        return httpx.Response(200, json={"results": results, "total": total})
+
+    with Http(httpx.MockTransport(respond), sleep=lambda _: None) as http:
+        pages = SOURCES["uk_product_safety"].fetch(http, None)
+        if fails:
+            with pytest.raises(SourceError, match="counts 3"):
+                list(pages)
+        else:
+            assert len(list(pages)) == 3
+
+
+def test_india_fields():
+    water, bad_date = load("india_bis_recalls")
+    assert water.native_id == "2026/04/product-recall-SV.pdf"
+    assert water.published_at == datetime(2026, 4, 2, tzinfo=UTC)
+    assert water.fields["brand"] == "Everyday, Zale & Varuna"
+    assert water.fields["licence_number"] == "6300072704"
+    assert bad_date.published_at is None
+
+
+@pytest.mark.parametrize(("old", "new"), [("Brand Name", "Batch"), ("<table", "<div"), ("<td>1</td>", "")])
+def test_india_layout_change_is_an_error(old, new):
+    page = (FIXTURES / "india_bis_recalls.html").read_text(encoding="utf-8")
+    assert old in page
+    with pytest.raises(SourceError):
+        SOURCES["india_bis_recalls"].parse(page.replace(old, new).encode())

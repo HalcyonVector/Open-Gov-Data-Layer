@@ -1,0 +1,66 @@
+{
+ "results": [
+  {
+   "title": "Product Safety Report: Owlet Baby Monitors OC1A, OC2A, and OC3A (2612-0208)",
+   "description": "Product Safety Report for Owlet Baby Monitors OC1A, OC2A, and OC3A presenting a risk of strangulation. ",
+   "link": "/product-safety-alerts-reports-recalls/product-safety-report-owlet-baby-monitors-oc1a-oc2a-and-oc3a-2612-0208",
+   "public_timestamp": "2026-12-23T15:24:33Z",
+   "content_id": "d1b30115-d8c0-44d0-9602-b4977abe4f90",
+   "product_alert_type": "product-safety-report",
+   "product_category": "childcare-articles-childrens-equipment",
+   "product_risk_level": "not-provided",
+   "product_measure_type": [
+    "modification-programme"
+   ],
+   "product_recall_alert_date": "2026-12-23",
+   "indexable_content": "Summary\n\nProduct: Owlet Baby Monitors OC1A, OC2A, and OC3A\n\nHazard: The product cable guard fixings may loosen over time, leading to exposed cabling.\n\nCorrective action: The manufacturer, Owlet, is undertaking a modification programme.\n\nProduct information\n\nSkip past table 1 \n\nType\n\nChildcare articles and children’s equipment - Baby Safety Monitoring (Powered)\n\nBrand\n\nOwlet\n\nModels\n\nDream Sight™ Gen 3 OC3A, Cam 2 OC2A, Cam OC1A.\n\nCountry of Origin\n\nUnknown\n\nProduct Description\n\nOwlet Cam (OC1A), Cam 2 (OC2A) and Dream Sight™ Gen 3 (OC3A) baby monitoring cameras, including bundles that contain an Owlet camera (e.g. Dream Duo™). The cameras are supplied with cable guards intended to cover and secure the camera power cable to the wall.\n\nLink to product image and PDF\n\nLink to product image and PDF\n\nHazard\n\nThe Owlet Cam, Cam 2 and Dream Sight Gen 3 are supplied with cable guards fixed to the wall with adhesive. The adhesive may become loose, allowing the cable guard to loosen or fully detach from the wall and leaving a long camera cable exposed, which presents a risk of strangulation to infants and toddlers.\n\nThe product does not meet the requirements of the General Product Safety Regulations 2005.\n\nCorrective action\n\nThe manufacturer, Owlet, is undertaking a modification programme. Owlet have advised consumers to:\n\nInstall the latest version of the Owlet Dream app and read the mandatory in-app safety notice.\n\nMove the camera and cable more than 3 feet (91 cm) away from the baby’s crib and keep the camera and all cable more than 3 feet (91 cm) from the crib until the new cable guards are installed.\n\nRemove the existing cable guards if they are in use. Consumers should not reuse, save, give away or resell the old guards.\n\nRequest the replacement cable guards through the app, where an order can be placed at no charge at the end of the safety notice. One set is available for each active Owlet camera on the consumer’s Dream app account. Every Owlet camera user is eligible, including those who bought a camera second-hand.\n\nWhen the replacement guards arrive, install them following the included instructions, then dispose of the old guards in accordance with local municipality guidelines. Consumers who cannot see the in-app notice or cannot update the app should contact Owlet customer service.\n\nOwlet has developed an updated cable guard system, which will be provided to existing customers at no cost as described above and shipped with every new Owlet Dream Sight purchased going forward. The replacement cable guard system:\n\na) has a power cable pre-routed through interlocking cable guard pieces that clip together and are fully enclosed in a plastic housing, with the cable locked into place so that it cannot be pulled out;\n\nb) positions all exposed cable near the socket no less than 3 feet (91 cm) from the crib; and\n\nc) keeps the cable fully enclosed and protected, even if a guard were to come off the wall.\n\nFor more information, please contact the UK distributor Cheeky Rascals via Product Support - Owlet.\n\nAdditional information\n\nPSD notification number: 2612-0208\n\nNotified by: Local Authority Trading Standards",
+   "index": "govuk",
+   "es_score": null,
+   "_id": "/product-safety-alerts-reports-recalls/product-safety-report-owlet-baby-monitors-oc1a-oc2a-and-oc3a-2612-0208",
+   "elasticsearch_type": "product_safety_alert_report_recall",
+   "document_type": "product_safety_alert_report_recall"
+  },
+  {
+   "title": "Product Safety Report: The Mini Mermaids Dolls Toy (2101-0112)",
+   "description": "Product safety report for four toy mermaid dolls presenting a serious chemical risk",
+   "link": "/product-safety-alerts-reports-recalls/product-safety-report-the-mini-mermaids-dolls-toy-2101-0112",
+   "public_timestamp": "2022-03-04T17:01:06Z",
+   "content_id": "2e2cf6e9-391e-4d43-8023-e49787942577",
+   "product_alert_type": "product-safety-report",
+   "product_category": "toys",
+   "product_risk_level": "serious",
+   "product_measure_type": [
+    "destruction-of-the-product"
+   ],
+   "product_recall_alert_date": "2021-01-29",
+   "indexable_content": "Summary\n\nProduct: The Mini Mermaids Dolls Toy\n\nHazard: Product presents a chemical risk due to containing excess phthalates\n\nCorrective action: Destruction of the product at the border\n\nProduct information\n\nType\n\nToys - Dolls\n\nBarcode\n\n5709457982925\n\nCountry of Origin\n\nChina\n\nProduct description\n\nFour toy mermaid dolls with red, green, pink and purple tails\n\nProduct Report and Image\n\nLink to Product Image and PDF\n\nHazard\n\nThe plastic material of the dolls head contains di-(2-ethylhexyl) phthalate (DEHP) measured at 44.05%. This phthalate is prohibited in all toys and childcare articles.\n\nThis product does not meet the requirements of the Toys (Safety) Regulations 2011.\n\nCorrective action\n\nThe product has been destroyed at the border.\n\nAdditional information\n\nPSD case number: 2101-0112\n\nNotified by: Local Authority Trading Standards",
+   "index": "govuk",
+   "es_score": null,
+   "_id": "/product-safety-alerts-reports-recalls/product-safety-report-the-mini-mermaids-dolls-toy-2101-0112",
+   "elasticsearch_type": "product_safety_alert_report_recall",
+   "document_type": "product_safety_alert_report_recall"
+  },
+  {
+   "title": "Product Safety Report: Sokany 750W 3 in 1 Multi-functional Waffle Maker Meal Station Grill Sandwich Breakfast (2111-0417)",
+   "description": "Product Safety Report for Waffle/sandwich maker presenting a medium risk of electric shock.",
+   "link": "/product-safety-alerts-reports-recalls/product-safety-report-sokany-750w-3-in-1-multi-functional-waffle-maker-meal-station-grill-sandwich-breakfast-2111-0417",
+   "public_timestamp": "2022-03-27T14:18:48Z",
+   "content_id": "e5d13689-b53b-4229-91a5-2d6718b4f13b",
+   "product_alert_type": "product-safety-report",
+   "product_category": "electrical-appliances-equipment",
+   "product_risk_level": "medium",
+   "product_measure_type": [
+    "removal-of-listing-by-online-marketplace",
+    "warning-consumers-of-risks"
+   ],
+   "indexable_content": "Summary\n\nProduct: Sokany 750W 3 in 1 Multi-functional Waffle Maker Meal Station Grill Sandwich Breakfast\n\nHazard: The product poses a risk of electric shock because it is supplied with a noncompliant travel adapter and there is easy access to live parts.\n\nCorrective action: Stop using the product immediately and contact the distributor you purchased from to request redress. eBay removed the product listing from its platform.\n\nProduct information\n\nType\n\nElectrical appliances and equipment – Waffle/sandwich maker\n\nBarcode\n\n6920448954373\n\nBatch number\n\nKJ-302\n\nCountry of Origin\n\nChina\n\nProduct description\n\nBlack and silver sandwich maker packaged in a cardboard box containing an image of the product\n\nProduct Report and Image\n\nLink to Product Report and PDF\n\nHazard\n\nThe product poses a risk of electric shock because it is supplied with a noncompliant travel adapter for permanent use of the product. The adapter has unshuttered plug pin apertures so a person can touch a part of the product that is at high voltage and then receive an electric shock and may be electrocuted. The product does not comply with the marking requirements of the relevant standard.\n\nThe product does not comply with the Electrical Equipment (Safety) Regulations 2016.\n\nCorrective action\n\nWe recommend owners stop using this product immediately. Contact the distributor you purchased from to request redress.\n\nThe listing has been removed by the online marketplace (eBay).\n\nAdditional information\n\nPSD case number: 2111-0417\n\nNotified by: Office for Product Safety and Standards",
+   "index": "govuk",
+   "es_score": null,
+   "_id": "/product-safety-alerts-reports-recalls/product-safety-report-sokany-750w-3-in-1-multi-functional-waffle-maker-meal-station-grill-sandwich-breakfast-2111-0417",
+   "elasticsearch_type": "product_safety_alert_report_recall",
+   "document_type": "product_safety_alert_report_recall"
+  }
+ ],
+ "total": 3,
+ "start": 0
+}
