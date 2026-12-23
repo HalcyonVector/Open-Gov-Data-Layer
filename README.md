@@ -6,6 +6,8 @@ Built with Python, DuckDB and Parquet on open data from the US Consumer Product 
 
 > **What it's for:** a base for studying how official records change. Compare recall timing between countries, find notices that were edited without a new date, or build a model using only what was known on a given day.
 
+**Live dataset, updated daily:** [Sagnik606/open-gov-data-layer on Hugging Face](https://huggingface.co/datasets/Sagnik606/open-gov-data-layer)
+
 ![Generated API documentation listing the five endpoints: sources, query, changes, record and asof](docs/screenshots/api-docs.png)
 
 ---
@@ -29,7 +31,17 @@ Numbers are from the collection on 23 December 2026 (UTC). Reproduce the counts 
 
 Both versions of each notice are saved in [analysis/evidence](analysis/evidence/canada_2026-12-23.json). Two edits are an example, not a rate. Measuring how often this happens needs months of collection, which is what the daily job is for.
 
-**Old US recalls are being republished.** Seven CPSC recalls carry a publication date more than a year after they were issued. All seven were issued between 25 March and 8 April 1999 and republished between 17 and 23 December 2026. The feed does not say what changed, and the earlier text is no longer available from it.
+**Old US recalls are being republished.** Eight CPSC recalls carry a publication date more than a year after they were issued. All eight were issued between 25 March and 13 April 1999 and republished between 17 and 23 December 2026. The feed does not say what changed. For seven of them the earlier text was gone before collection began.
+
+The eighth, a recall of novelty lighters (`cpsc_recalls:6276`), was caught with both versions:
+
+| Field | Before | After |
+|---|---|---|
+| Description | The 1999 press release pasted as one block | A short description of the product |
+| Hazard | "Fire & Fire-Related Burn" | A full sentence about the missing child-resistant mechanism |
+| Units, remedy, retailers, injuries, photo | Empty | Filled in, including "About 20,000" units |
+
+This looks like an old press release being converted to the current format, not a change to the recall itself. One example cannot show that the other seven were edited for the same reason.
 
 **About a quarter of US recalls point to a Canadian counterpart.** Of 5,761 US recalls issued since 2009, 1,313 (22.8%) link to a Canadian government notice. The share peaked at 35.3% in 2018 and is 12.5% so far in 2026. The number of linked recalls fell from 102 in 2023 to 72 in 2026, while US recalls rose from 324 to 576.
 
@@ -118,12 +130,18 @@ uv run python analysis/findings.py   # the numbers quoted above
 uv run ogdl serve                    # API at http://127.0.0.1:8000/docs
 ```
 
+To start from the published history instead of an empty folder, run this in place of `collect`:
+
+```bash
+OGDL_HF_REPO=Sagnik606/open-gov-data-layer uv run ogdl pull
+```
+
 Some questions to ask the API:
 
 ```
 /query/recalls?q=battery&filter=country:US&published_after=2026-01-01
 /changes?table=recalls&silent=true
-/record/cpsc_recalls:11101
+/record/cpsc_recalls:6276
 /asof?table=recalls&ts=2027-01-01T00:00:00Z&source=canada_recalls
 ```
 
