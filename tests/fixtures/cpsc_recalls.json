@@ -1,0 +1,229 @@
+[
+ {
+  "RecallID": 11101,
+  "RecallNumber": "27137",
+  "RecallDate": "2026-12-17T00:00:00",
+  "Description": "This recall involves Vuly Play’s home playground equipment: the Vuly Max 2.1 swing sets and the Quest 2.1 monkey bar playsets. Only the sets’ swing seat, sold individually as an add-on accessory and as part of the playground equipment, is included in this recall. The swing’s plastic seat is cream in color with black hanging side ropes and hardware. Both playsets have a black metal frame and a shade cover and were sold in varying sizes and configurations. The Max 2.1 swing sets have an overhead bar for hanging add-on accessories and a built-in soccer goal. The Quest 2.1 monkey bar playsets have a climbing frame with overhead horizontal monkey bars and attachment points for the add-on accessories.",
+  "URL": "https://www.cpsc.gov/Recalls/2027/American-Play-Recalls-Vuly-Play-Childrens-Playground-Equipment-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard",
+  "Title": "American Play Recalls Vuly Play Children’s Playground Equipment Due to Risk of Serious Injury from Fall Hazard",
+  "ConsumerContact": "Vuly Play Group toll-free at 833-333-8888 from 10 a.m. to 7 p.m. ET, Monday through Friday, email at recall@vulyplay.com or online at Vulyplay.com/en-US/seat-swing-recall or www.vulyplay.com/en-US and click on “Product Recall” at the bottom of the page for more information.",
+  "LastPublishDate": "2026-12-17T00:00:00",
+  "Products": [
+   {
+    "Name": "Vuly Play Max 2.1 Swing Sets and Quest 2.1 Monkey Bar Playsets",
+    "Description": "",
+    "Model": "",
+    "Type": "Swings or Swing Sets",
+    "CategoryID": "722",
+    "NumberOfUnits": "About 9,236 (In addition, about 1,278 were sold in Canada)"
+   }
+  ],
+  "Inconjunctions": [
+   {
+    "URL": "https://recalls-rappels.canada.ca/en/alert-recall/vuly-seat-swing-v1-recalled-due-fall-hazard"
+   }
+  ],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/American1.gif?VersionId=hnvqd9OM.GGkzGOBrhPkULY2PXtaRHv6",
+    "Caption": "Recalled Vuly Play swing, sold individually and as part of the Vuly Max 2.1 swing set and the Vuly Quest 2.1 monkey bar playset."
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/American2.jpg?VersionId=RGdcXWENuFaTV.RqbMpVx3jQeEbmu9k0",
+    "Caption": "Recalled Swing on Vuly Max 2.1 Swing Set"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/American3.jpg?VersionId=qNRp8.zNNGOmUHR757yKlJ50bxyltT8_",
+    "Caption": "Recalled Swing on Vuly Quest 2.1 Monkey Bar Playset"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "American Play has received 381 reports worldwide, including 230 in the United States, of the swing’s seat detaching from the playground. The incidents resulted in seven worldwide injuries, including one in the United States, to the neck, arms, legs and back; bruises and a broken wrist."
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Sold Online At:\nVulyplay.com from October 2025 through September 2026 for between $30 and $59 for the individual swing and for between $1,050 and $4,000 for the playground equipment.",
+    "CompanyID": ""
+   },
+   {
+    "Name": "Vuly Play Group, dba American Play LLC, of Los Angeles, California",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The swing’s seats in the playground equipment can detach, posing a risk of serious injury from fall hazard.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the swing’s seats immediately and contact Vuly Play for a free replacement swing seat, including shipping and swing removal instructions."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Replace"
+   }
+  ]
+ },
+ {
+  "RecallID": 6275,
+  "RecallNumber": "99092",
+  "RecallDate": "1999-04-08T00:00:00",
+  "Description": "The heat detectors are round, have an off-white aluminum cover, are roughly 7 inches in diameter and 3 inches high, and have a round, brass-colored metal disk at the center of the cover. They are mechanical, and do not use batteries or electricity. The heat detectors were sold under the following private label brand names and models, which were printed on labels on the back of the detectors: MasterGuard model MG-50/70; Responsive model TRI70; Rescue II model R-50FT The recalled heat detectors have the following serial numbers on the label that is beneath the removable mounting bracket on the back of each unit: 980400001 through 981108112.",
+  "URL": "https://www.cpsc.gov/Recalls/1999/CPSC-Interstate-Engineering-Announce-Recall-of-Heat-Detectors-",
+  "Title": "CPSC, Interstate Engineering Announce Recall of Heat Detectors",
+  "ConsumerContact": "Consumers may call Tri Star Enterprises at (800) 854-6185.",
+  "LastPublishDate": "2026-12-23T00:00:00",
+  "Products": [
+   {
+    "Name": "Heat Detectors",
+    "Description": "",
+    "Model": "",
+    "Type": "Heat Detectors",
+    "CategoryID": "1988",
+    "NumberOfUnits": "About 40,000"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/smoke-detector.jpeg",
+    "Caption": "Recalled heat detector"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "Interstate Engineering and CPSC are aware of one incident when a heat detector failed to operate properly during a retail demonstration. Subsequent testing by Interstate Engineering produced approximately 38 additional failures. CPSC is not aware of any failures during use by consumers, and no injuries have been reported."
+   }
+  ],
+  "Manufacturers": [
+   {
+    "Name": "Interstate Engineering, of Dallas, Texas",
+    "CompanyID": ""
+   }
+  ],
+  "Retailers": [
+   {
+    "Name": "These heat detectors were sold nationwide primarily through in-home demonstrations and sales parties, from May 1998 through December 1998, for about $225 or higher. Prices were determined by Interstate Engineering's private label resellers.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "These heat detectors can fail to alarm, or alarm for a shorter period of time than intended, when fire is present.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using these heat detectors immediately and call Tri Star Enterprises for a free replacement."
+   }
+  ],
+  "RemedyOptions": []
+ },
+ {
+  "RecallID": 10930,
+  "RecallNumber": "26702",
+  "RecallDate": "2026-08-13T00:00:00",
+  "Description": "This recall involves Hampton Bay Halwin 52-inch Indoor/Outdoor Ceiling fans with model numbers AK396H-MBK and AK396H-BN. The recalled fans have an adjustable white LED light, come in a matte black or brushed nickel finish, and include a remote. UPCs \"840059614922\" or \"840059615370\" are located on the product packaging, the rating label located on the inside of fan mounting plate (same label as the serial number), and the warranty registration card packed with the Use and Care Guide.",
+  "URL": "https://www.cpsc.gov/Recalls/2026/Hampton-Bay-Halwin-52-Inch-Ceiling-Fans-Recalled-Due-to-Impact-and-Injury-Hazards-Manufactured-by-Youngo-Limited",
+  "Title": "Hampton Bay Halwin 52-Inch Ceiling Fans Recalled Due to Impact and Injury Hazards; Manufactured by Youngo Limited",
+  "ConsumerContact": "Youngo toll-free at 877-902-5588 from 9 a.m. to 5 p.m. PT Monday through Friday, by email at halwin-recall@tal-usa.com or online at www.tal-usa.com/halwin-recall or www.tal-usa.com and click on \"Product Recalls\" at the top of the page for more information.",
+  "LastPublishDate": "2026-08-14T00:00:00",
+  "Products": [
+   {
+    "Name": "Hampton Bay Halwin 52-inch Indoor/Outdoor Ceiling Fans",
+    "Description": "",
+    "Model": "",
+    "Type": "",
+    "CategoryID": "",
+    "NumberOfUnits": "About 9,460"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/Picture11_11.png",
+    "Caption": "Recalled Hampton Bay Halwin 52-inch Indoor/Outdoor Matte Black Ceiling Fan with adjustable white LED light and remote"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/Picture12_9.png",
+    "Caption": "Recalled Hampton Bay Halwin 52-inch Indoor/Outdoor Brushed Nickel Ceiling Fan with adjustable white LED light and remote"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "Youngo has received 11 reports of incidents involving the fan blades breaking or separating from the fan motor flywheel. No injuries have been reported."
+   }
+  ],
+  "Manufacturers": [
+   {
+    "Name": "Youngo Limited, of Huizhou, China",
+    "CompanyID": ""
+   }
+  ],
+  "Retailers": [
+   {
+    "Name": "The Home Depot stores nationwide and online from January 2023 through October 2025 for about $180.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   },
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [
+   {
+    "UPC": "840059614922"
+   },
+   {
+    "UPC": "840059615370"
+   }
+  ],
+  "Hazards": [
+   {
+    "Name": "The fan blades can separate from the fan motor flywheel, posing impact and injury hazards to consumers.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the recalled ceiling fans immediately and contact Youngo for either a full refund by ACH payment or store credit in the form of a Home Depot gift card. To receive either option, consumers should contact Youngo with proof of purchase or a photograph of the serial number (located inside the mounting plate of the ceiling fan) and a photo showing proof of disposal of the product. Alternatively, consumers may return the product to a Home Depot retail store for full store credit in the form of a Home Depot gift card or refund back to the card used for purchase."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ }
+]

@@ -1,0 +1,46 @@
+name: Collect daily sources
+
+on:
+  schedule:
+    # After Canada's feed is regenerated (about 02:30 UTC), off the busy top of the hour.
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      accept_removals:
+        description: Accept a snapshot that lacks many known records, after checking the publisher's site
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Two collectors at once would each record the same change.
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    # Stays idle until the dataset repository is configured.
+    if: vars.OGDL_HF_REPO != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OGDL_HF_REPO: ${{ vars.OGDL_HF_REPO }}
+      OGDL_CONTACT: ${{ vars.OGDL_CONTACT }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --no-dev
+      - name: Get the current state
+        id: pull
+        run: uv run --no-sync ogdl pull
+      - name: Collect
+        run: uv run --no-sync ogdl collect --cadence daily ${{ inputs.accept_removals && '--accept-removals' || '' }}
+      - name: Publish
+        # Also after a failed source, so its error row is published. Never without the earlier state.
+        if: ${{ !cancelled() && steps.pull.outcome == 'success' }}
+        run: uv run --no-sync ogdl push
