@@ -162,3 +162,11 @@ def test_record_id_may_contain_slashes(world):
     world.publish([{"id": "SR/03768/26", "title": "helmet"}])
     response = TestClient(create_app(Layer(world.store))).get("/record/toy:SR/03768/26")
     assert response.status_code == 200 and response.json()["record_id"] == "toy:SR/03768/26"
+
+
+def test_second_edit_on_the_dated_day_is_not_silent(world):
+    world.publish([{"id": 1, "title": "a", "updated": "2026-01-01"}])
+    world.publish([{"id": 1, "title": "b", "updated": "2026-01-01"}], days=0.25)
+    world.publish([{"id": 1, "title": "c", "updated": "2026-01-01"}], days=2)
+    world.publish([{"id": 1, "title": "d", "updated": "2026-01-01"}], days=1)
+    assert [c["silent"] for c in Layer(world.store).changes("recalls")["changes"]] == [True, False, False]

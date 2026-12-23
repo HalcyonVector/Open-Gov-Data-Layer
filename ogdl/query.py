@@ -108,7 +108,8 @@ class Layer:
     ) -> dict[str, Any]:
         """What publishers edited or removed, newest first, with the text before and after.
 
-        An edit is silent when the publisher's own "last updated" date did not move. For a source without
+        An edit is silent when the publisher's own "last updated" date did not move and is older than
+        the edit. For a source without
         such a date this is unknown (None), and those edits are in neither the silent nor the open group.
         """
         self._check(table, limit, offset)
@@ -127,10 +128,14 @@ class Layer:
         clause = " AND ".join(where)
         picked = (
             # Only touch records with a matching change, so the first collection is not scanned in full.
-            f"WITH steps AS (SELECT *, lag(payload) OVER (PARTITION BY record_id ORDER BY fetched_at, fetch_id) "
-            f"AS previous FROM changes WHERE record_id IN (SELECT record_id FROM changes WHERE {clause})), "
+            "WITH steps AS (SELECT *, lag(payload) OVER versions AS previous, "
+            "lag(fetched_at) OVER versions AS previous_at "
+            f"FROM changes WHERE record_id IN (SELECT record_id FROM changes WHERE {clause}) "
+            "WINDOW versions AS (PARTITION BY record_id ORDER BY fetched_at, fetch_id)), "
             "picked AS (SELECT *, CASE WHEN change = 'changed' THEN "
-            "(payload->>'last_updated') = (previous->>'last_updated') END AS silent "
+            "(payload->>'last_updated') = (previous->>'last_updated') "
+            # The edit came after the previous fetch, so a date from that day or later is still right.
+            "AND try_cast(payload->>'last_updated' AS DATE) < previous_at::DATE END AS silent "
             f"FROM steps WHERE {clause}) "
         )
         params = params * 2

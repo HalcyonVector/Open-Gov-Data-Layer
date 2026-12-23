@@ -1,6 +1,7 @@
 # Weekly Change Report
 
 Edits and removals seen from 16 December 2026 to 23 December 2026. Written automatically.
+An edit is silent when the notice kept an update date from before the edit.
 
 ## Sources
 
@@ -12,9 +13,9 @@ Edits and removals seen from 16 December 2026 to 23 December 2026. Written autom
 
 ## This Week
 
-| Source | Change | Records | Date did not move |
+| Source | Change | Records | Silent |
 | --- | --- | --- | --- |
-| cpsc_recalls | changed | 2 | 1 |
+| cpsc_recalls | changed | 2 | 0 |
 
 | Seen | Notice | Changed fields |
 | --- | --- | --- |
@@ -23,6 +24,6 @@ Edits and removals seen from 16 December 2026 to 23 December 2026. Written autom
 
 ## Since Collection Began
 
-| Source | Change | Records | Date did not move |
+| Source | Change | Records | Silent |
 | --- | --- | --- | --- |
-| cpsc_recalls | changed | 2 | 1 |
+| cpsc_recalls | changed | 2 | 0 |

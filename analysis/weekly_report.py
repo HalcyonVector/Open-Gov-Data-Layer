@@ -31,7 +31,7 @@ def summary(result: dict[str, Any]) -> list[str]:
     if not result["summary"]:
         return ["None.", ""]
     rows = [[r["source"], r["change"], r["count"], r["silent"]] for r in result["summary"]]
-    return table(["Source", "Change", "Records", "Date did not move"], rows)
+    return table(["Source", "Change", "Records", "Silent"], rows)
 
 
 def build(layer: Layer, now: datetime) -> str:
@@ -42,6 +42,7 @@ def build(layer: Layer, now: datetime) -> str:
         "# Weekly Change Report",
         "",
         f"Edits and removals seen from {since:%d %B %Y} to {now:%d %B %Y}. Written automatically.",
+        "An edit is silent when the notice kept an update date from before the edit.",
         "",
         "## Sources",
         "",

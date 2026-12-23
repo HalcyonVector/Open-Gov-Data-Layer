@@ -61,7 +61,7 @@ class World:
             return httpx.Response(self.body)
         return httpx.Response(200, content=self.body, headers=self.headers)
 
-    def publish(self, records: list[dict] | int, *, days: int = 0, full: bool = True) -> Fetch:
+    def publish(self, records: list[dict] | int, *, days: float = 0, full: bool = True) -> Fetch:
         """Move the clock, change what the publisher serves, and collect."""
         self.now += timedelta(days=days)
         self.body = records if isinstance(records, int) else json.dumps(records).encode()
