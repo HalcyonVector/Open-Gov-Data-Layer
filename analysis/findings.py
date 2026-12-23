@@ -55,7 +55,10 @@ QUESTIONS = {
         UNION ALL
         SELECT 'Canada', count(*), min(updated), max(updated), count(*) - count(updated) FROM ca
         UNION ALL
-        SELECT 'EU Safety Gate', count(*), min(issued), max(issued), count(*) - count(issued) FROM eu""",
+        SELECT 'EU Safety Gate', count(*), min(issued), max(issued), count(*) - count(issued) FROM eu
+        UNION ALL
+        SELECT source, count(*), min(published_at)::DATE, max(published_at)::DATE, count(*) - count(published_at)
+        FROM history WHERE valid_to IS NULL AND source IN ('uk_product_safety', 'india_bis_recalls') GROUP BY 1""",
     "Canadian notices by regulator": """
         SELECT regulator, count(*) AS notices FROM ca GROUP BY 1 ORDER BY 2 DESC""",
     "US recalls that link to a Canadian notice, by year": """
@@ -83,11 +86,32 @@ QUESTIONS = {
                count(*) FILTER (risk_level = 'Serious risk') AS serious FROM eu""",
     "EU alerts by category": "SELECT category, count(*) AS alerts FROM eu GROUP BY 1 ORDER BY 2 DESC LIMIT 6",
     "EU alerts by notifying country": "SELECT country, count(*) AS alerts FROM eu GROUP BY 1 ORDER BY 2 DESC LIMIT 6",
-    "Same barcode in a US recall and an EU alert": """
-        SELECT us.record_id AS us_record, us.issued AS us_date, eu.record_id AS eu_record, eu.issued AS eu_date,
-               us.title AS us_title, eu.title AS eu_title
-        FROM codes us JOIN codes eu USING (gtin)
-        WHERE us.source = 'cpsc_recalls' AND eu.source = 'eu_safety_gate' ORDER BY eu.issued""",
+    "Notices with a usable barcode, by source": """
+        SELECT source, count(DISTINCT record_id) AS notices FROM codes GROUP BY 1 ORDER BY 1""",
+    "Barcodes that appear in two sources": """
+        SELECT a.source AS first, b.source AS second, count(DISTINCT gtin) AS barcodes
+        FROM codes a JOIN codes b USING (gtin) WHERE a.source < b.source GROUP BY ALL ORDER BY ALL""",
+    # The UK files alerts in the EU system for Northern Ireland. Those are one authority reporting
+    # twice, so they say nothing about who acted first.
+    "UK notices and EU alerts sharing a barcode, by who filed the EU alert": """
+        SELECT CASE WHEN eu.country = 'GB' THEN 'UK, for Northern Ireland' ELSE 'another country' END AS filed_by,
+               count(DISTINCT b.record_id) AS eu_alerts, count(DISTINCT a.record_id) AS uk_notices
+        FROM codes a JOIN codes b USING (gtin) JOIN eu ON eu.record_id = b.record_id
+        WHERE a.source = 'uk_product_safety' GROUP BY 1 ORDER BY 1""",
+    "UK notices matched to an alert filed by another country": """
+        SELECT DISTINCT a.issued AS uk_date, b.issued AS eu_date, eu.country, a.title AS uk_title
+        FROM codes a JOIN codes b USING (gtin) JOIN eu ON eu.record_id = b.record_id
+        WHERE a.source = 'uk_product_safety' AND eu.country <> 'GB' ORDER BY 1""",
+    "UK notices by country of origin": """
+        SELECT payload->'manufacturer_countries'->>0 AS origin, count(*) AS notices FROM history
+        WHERE valid_to IS NULL AND source = 'uk_product_safety' GROUP BY 1 ORDER BY 2 DESC LIMIT 5""",
+    "Indian recalls by year": """
+        SELECT year(published_at) AS year, count(*) AS recalls FROM history
+        WHERE valid_to IS NULL AND source = 'india_bis_recalls' GROUP BY 1 ORDER BY 1""",
+    "Indian recalls by product standard": """
+        SELECT regexp_extract(payload->>'category', '[0-9]{3,5}') AS standard, count(*) AS recalls,
+               any_value(payload->'product_names'->>0) AS example FROM history
+        WHERE valid_to IS NULL AND source = 'india_bis_recalls' GROUP BY 1 ORDER BY 2 DESC LIMIT 6""",
     "Versions seen by this layer": """
         SELECT source, count(*) AS versions, count(DISTINCT record_id) AS records FROM history GROUP BY 1 ORDER BY 1""",
 }

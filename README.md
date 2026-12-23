@@ -1,8 +1,8 @@
 # Open Gov Data Layer: What Did the Government Page Say Before It Was Edited?
 
-Governments publish safety recalls as living web records. Notices get corrected, extended, archived and sometimes deleted, and the public feeds only ever show the latest version. This project collects those feeds, keeps every version of every record, and makes it possible to ask what a dataset looked like on any past date. It starts with 48,742 product recalls and safety alerts from the United States, Canada and the European Union, cleaned into one shared set of fields.
+Governments publish safety recalls as living web records. Notices get corrected, extended, archived and sometimes deleted, and the public feeds only ever show the latest version. This project collects those feeds, keeps every version of every record, and makes it possible to ask what a dataset looked like on any past date. It covers 52,796 product recalls and safety alerts from the United States, Canada, the European Union, the United Kingdom and India, cleaned into one shared set of fields.
 
-Built with Python, DuckDB and Parquet on open data from the US Consumer Product Safety Commission, the Government of Canada and the EU Safety Gate.
+Built with Python, DuckDB and Parquet on open data from the US Consumer Product Safety Commission, the Government of Canada, the EU Safety Gate, the UK Office for Product Safety and Standards and the Bureau of Indian Standards.
 
 > **What it's for:** a base for studying how official records change. Compare recall timing between countries, find notices that were edited without a new date, or build a model using only what was known on a given day.
 
@@ -49,6 +49,12 @@ This looks like an old press release being converted to the current format, not 
 
 **Barcodes do not link US recalls to EU alerts.** Of 4,020 EU alerts from the past year, 1,837 (45.7%) carry a usable barcode and 3,093 (76.9%) a model number. CPSC gives barcodes for only 458 of its 10,144 recalls, and not one barcode appears on both sides. Matching has to rely on brand, model and description.
 
+**UK notices do share barcodes with EU alerts, but mostly because the UK filed both.** Barcodes link 55 EU alerts to UK notices. The UK itself filed 41 of them, for Northern Ireland, where EU product rules still apply. The other 14 came from other countries, half of them from Ireland, and match 15 UK notices. Counting all 55 as products caught independently by two regulators would be wrong. The dates cannot show who acts first either, because the EU data covers one year and the UK data almost six.
+
+**Two in three UK notices name China as the country of origin.** That is 2,640 of 3,928 (67.2%). Another 687 (17.5%) have no origin that could be read. This describes what the regulator reported on, not how risky each country's products are, which would need import volumes.
+
+**India's published recall list has nearly stopped growing.** The Bureau of Indian Standards lists 126 recall orders: 67 dated 2023, seven dated 2024, none dated 2025 and one dated 2026. Packaged drinking water makes up 59 of them (46.8%). The page does not say whether fewer recalls were ordered or fewer were published.
+
 **An outdated cache can look like a mass deletion.** Canada's server alternates between today's file and yesterday's. Reading the older copy after the newer one appeared to remove four notices and undo both edits. The collector now compares file dates and refuses the older copy.
 
 ---
@@ -84,8 +90,10 @@ This looks like an old press release being converted to the current format, not 
 | [US CPSC recalls](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information) | Consumer products, 1973 to today | 10,144 | Daily for recently published records, weekly in full | US public domain |
 | [Government of Canada recalls and safety alerts](https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3) | Vehicles, medical devices, food, drugs and consumer products, 1991 to today | 34,578 | Daily in full | [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada) |
 | [EU Safety Gate](https://ec.europa.eu/safety-gate-alerts/screen/webReport) | Dangerous non-food products, December 2025 to today | 4,020 | Weekly reports: one year at first, then the last five weeks daily | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [UK product safety alerts, reports and recalls](https://www.gov.uk/product-safety-alerts-reports-recalls) | Non-food consumer products, 2021 to today | 3,928 | Daily in full | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
+| [Bureau of Indian Standards recalls](https://www.bis.gov.in/public-alert-for-product-recall-on-account-of-non-conformity-of-product/?lang=en) | Certified products that failed an Indian Standard, 2021 to today | 126 | Daily in full, read from a web page | [Free to reproduce with acknowledgement](https://www.bis.gov.in/copyright-policy/?lang=en) |
 
-Contains information licensed under the Open Government Licence - Canada.
+Contains information licensed under the Open Government Licence - Canada. Contains public sector information licensed under the Open Government Licence v3.0. Indian recall data: Bureau of Indian Standards.
 
 ### Cleaning and joining
 
@@ -93,6 +101,8 @@ Contains information licensed under the Open Government Licence - Canada.
 - Canada's feed has no publication date, only "Last updated". `published_at` is left empty for it instead of being filled with a date that means something else. 2,715 Canadian notices have no date at all. When a date filter leaves out undated records, the answer says how many.
 - Canada's "Organization" mixes agencies with branches of Health Canada. `regulator` names the agency and `department` keeps the original value.
 - EU country names become two-letter codes, and barcodes and model numbers are split into lists.
+- UK notices give brand, model, barcode and origin as headings inside the text, so these are read from the text. About 900 notices have a barcode heading, but around 280 of those hold a seller's own code instead, which is left out of `barcodes`.
+- Indian recalls have no identifier and their row numbers shift when one is added, so each is identified by the address of its recall order. One order date of 01-01-1970, a blank date shown wrongly, is treated as missing.
 - Zero-width characters are stripped from Canadian titles, and the `--` placeholder is treated as missing.
 - CPSC sometimes answers with a success code and a fake recall whose title is a database error. Those responses are rejected and retried.
 
@@ -162,6 +172,8 @@ ogdl/
     cpsc_recalls.py
     canada_recalls.py
     eu_safety_gate.py
+    uk_product_safety.py
+    india_bis_recalls.py
   http.py           downloads and retries
   collect.py        comparison with stored records, rebuild from raw bytes
   store.py          files on disk and the history view
@@ -169,6 +181,7 @@ ogdl/
   api.py            HTTP API
   mcp_server.py     MCP server
   publish.py        copy to and from a Hugging Face dataset
+  dataset_card.md   front page of that dataset
 analysis/
   findings.py       the queries behind the Findings section
   weekly_report.py  writes weekly.md, the list of recent edits and removals
@@ -208,7 +221,7 @@ flowchart LR
 
 **Weekly report.** Every Monday a second job writes [analysis/weekly.md](analysis/weekly.md), a list of the notices edited or removed in the past week, and commits it. The regular commit also keeps GitHub from pausing the schedules, which it does after 60 days without repository activity.
 
-**Adding a source.** Create one file in `ogdl/sources/` with a class that says how to fetch and how to map a record, and save a sample response in `tests/fixtures/<name>.json`.
+**Adding a source.** Create one file in `ogdl/sources/` with a class that says how to fetch and how to map a record, and save a sample response in `tests/fixtures/`. Credit the publisher in `ogdl/dataset_card.md`.
 
 ---
 
@@ -230,14 +243,16 @@ The tests use saved sample responses and a simulated publisher, and make no netw
 - A CPSC edit that does not move its publication date is only seen by the weekly full download.
 - Canada's feed gives no model numbers, barcodes or publication dates, so recall timing against the other sources cannot be measured from these fields alone.
 - The Canadian link counts rely on CPSC filling in its related notices field. A missing link does not mean the product was not recalled in Canada.
-- Whether an edit is silent can only be judged where the publisher gives an update date. The EU weekly reports do not.
+- Whether an edit is silent can only be judged where the publisher gives an update date. The EU weekly reports and the Indian page do not. The UK date moves only for edits its editors mark as major.
+- The Indian source reads a web page. If its columns change, collection from it stops with an error until the code is updated.
+- UK brands, models and barcodes are missing where a notice words its headings differently.
 - EU coverage starts in December 2025, although reports exist back to 2005.
 
 ---
 
 ## Suggested Future Features
 
-- openFDA and NHTSA recalls, and older EU reports
+- India's food recall portal, openFDA and NHTSA recalls, and older EU reports
 - Economic data with past vintages from ALFRED and the OECD
 - A study of how often, and how soon, notices are edited, once several months are collected
 

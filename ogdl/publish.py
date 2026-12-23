@@ -4,6 +4,7 @@ OGDL_HF_REPO names the dataset (owner/name). HF_TOKEN must allow writing to it.
 """
 
 import os
+from pathlib import Path
 
 from huggingface_hub import HfApi, snapshot_download
 
@@ -12,6 +13,8 @@ from ogdl.store import Store
 #: Raw payloads are not needed to continue collecting, so a pull leaves them behind.
 STATE = ["tables/**", "manifest.parquet"]
 PUBLISHED = ["raw/**", *STATE]
+#: The dataset's front page. It credits every publisher, so update it when adding a source.
+CARD = Path(__file__).with_name("dataset_card.md")
 
 
 def _repo() -> str:
@@ -31,8 +34,16 @@ def pull(store: Store) -> None:
 
 def push(store: Store) -> None:
     """Upload new files. Nothing already published is deleted."""
-    HfApi().upload_folder(
-        repo_id=_repo(),
+    api, repo = HfApi(), _repo()
+    api.upload_file(
+        path_or_fileobj=CARD,
+        path_in_repo="README.md",
+        repo_id=repo,
+        repo_type="dataset",
+        commit_message="Update dataset page",
+    )
+    api.upload_folder(
+        repo_id=repo,
         repo_type="dataset",
         folder_path=store.root,
         allow_patterns=PUBLISHED,
