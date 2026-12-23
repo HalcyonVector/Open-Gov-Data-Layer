@@ -14,14 +14,15 @@ Edits and removals seen from 16 December 2026 to 23 December 2026. Written autom
 
 | Source | Change | Records | Date did not move |
 | --- | --- | --- | --- |
-| cpsc_recalls | changed | 1 | 0 |
+| cpsc_recalls | changed | 2 | 1 |
 
 | Seen | Notice | Changed fields |
 | --- | --- | --- |
+| 2026-12-23 | [CPSC, Kikkerland Designs Inc. Announce Recall of Novelty Lighters](https://www.cpsc.gov/Recalls/1999/CPSC-Kikkerland-Designs-Inc-Announce-Recall-of-Novelty-Lighters) | Remedies |
 | 2026-12-23 | [CPSC, Kikkerland Designs Inc. Announce Recall of Novelty Lighters](https://www.cpsc.gov/Recalls/1999/CPSC-Kikkerland-Designs-Inc-Announce-Recall-of-Novelty-Lighters) | ConsumerContact, Description, Hazards, Images, Injuries, LastPublishDate, Manufacturers, Products, Remedies, Retailers, Title |
 
 ## Since Collection Began
 
 | Source | Change | Records | Date did not move |
 | --- | --- | --- | --- |
-| cpsc_recalls | changed | 1 | 0 |
+| cpsc_recalls | changed | 2 | 1 |
