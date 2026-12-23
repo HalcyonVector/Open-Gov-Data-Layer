@@ -1,0 +1,38 @@
+name: Weekly report
+
+on:
+  schedule:
+    - cron: "47 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-report
+
+jobs:
+  report:
+    if: vars.OGDL_HF_REPO != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OGDL_HF_REPO: ${{ vars.OGDL_HF_REPO }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --no-dev
+      - run: uv run --no-sync ogdl pull
+      - run: uv run --no-sync python analysis/weekly_report.py
+      - name: Commit the report
+        # This weekly commit also keeps GitHub from pausing the schedules after 60 quiet days.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/weekly.md
+          git diff --cached --quiet || git commit -m "Update weekly change report"
+          git pull --rebase
+          git push

@@ -171,6 +171,7 @@ ogdl/
   publish.py        copy to and from a Hugging Face dataset
 analysis/
   findings.py       the queries behind the Findings section
+  weekly_report.py  writes weekly.md, the list of recent edits and removals
   evidence/         saved before and after versions of edited notices
 tests/              tests and saved sample responses
 ```
@@ -201,9 +202,11 @@ flowchart LR
 
 **Failures.** Each download is attempted up to four times with growing waits. A source that still fails is logged in the manifest and the others continue.
 
-**Freshness.** A source with no success for two days is reported as stale by `/sources`, and `ogdl status --check` then exits with an error.
+**Freshness.** A source with no success for two and a half days is reported as stale by `/sources`. The daily job ends with this check and fails when a source is stale, so GitHub emails the owner.
 
-**Automation.** A daily GitHub Actions job restores the published tables, collects, and uploads the new files to a Hugging Face dataset. It stays off until the repository variable `OGDL_HF_REPO` and the secret `HF_TOKEN` are set. Set the variable `OGDL_CONTACT` to an address that publishers can write to; it is sent in the User-Agent. GitHub pauses scheduled jobs in public repositories after 60 days without activity, so check the freshness from time to time.
+**Automation.** A daily GitHub Actions job restores the published tables, collects, and uploads the new files to a Hugging Face dataset. It stays off until the repository variable `OGDL_HF_REPO` and the secret `HF_TOKEN` are set. Set the variable `OGDL_CONTACT` to an address that publishers can write to; it is sent in the User-Agent.
+
+**Weekly report.** Every Monday a second job writes [analysis/weekly.md](analysis/weekly.md), a list of the notices edited or removed in the past week, and commits it. The regular commit also keeps GitHub from pausing the schedules, which it does after 60 days without repository activity.
 
 **Adding a source.** Create one file in `ogdl/sources/` with a class that says how to fetch and how to map a record, and save a sample response in `tests/fixtures/<name>.json`.
 

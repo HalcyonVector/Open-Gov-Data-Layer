@@ -17,7 +17,8 @@ ENVELOPE = (
 CHANGE_KINDS = ("added", "changed", "removed")
 
 #: How long a source may go without a success before it is reported as stale.
-STALE_AFTER = {"daily": timedelta(days=2)}
+#: Two missed daily runs are tolerated, because a cache can serve an old file on any single day.
+STALE_AFTER = {"daily": timedelta(days=2, hours=12)}
 
 
 class NotFound(Exception):

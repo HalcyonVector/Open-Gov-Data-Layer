@@ -44,3 +44,7 @@ jobs:
         # Also after a failed source, so its error row is published. Never without the earlier state.
         if: ${{ !cancelled() && steps.pull.outcome == 'success' }}
         run: uv run --no-sync ogdl push
+      - name: Check freshness
+        # A failed job makes GitHub email the owner, so nobody has to remember to look.
+        if: ${{ !cancelled() && steps.pull.outcome == 'success' }}
+        run: uv run --no-sync ogdl status --check
