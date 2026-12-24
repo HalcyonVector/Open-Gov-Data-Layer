@@ -1,5 +1,6 @@
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 import type {ReactNode} from 'react';
+import {flushSync} from 'react-dom';
 import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Slider} from '@astryxdesign/core/Slider';
@@ -33,19 +34,16 @@ export function Table({data}: {data: Results}) {
   const [chosen, setChosen] = useState(first);
   const [isAll, setAll] = useState(false);
   const [pull, setPull] = useState(0);
-  const [hasStarted, setStarted] = useState(false);
-  useEffect(() => setStarted(true), []);
   const agencies = Object.fromEntries(data.holdings.map((h) => [h.id, h.agency === 'All product types' ? 'Government of Canada' : h.agency]));
   const edit = data.edits[chosen];
   const choose = (i: number) => {
-    setChosen(i);
-    setPull(0);
-    // On a phone the list is below the sheets, so go back up to them.
+    flushSync(() => setChosen(i));
+    // If the start of the new notice is off the screen, go up to it. On a phone the list is below the sheets.
     const stage = document.querySelector('.stage');
     if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView();
   };
   return (
-    <section className="table" id="edits" data-started={hasStarted || undefined}>
+    <section className="table" id="edits">
       <div className="intro">
         <Heading level={2} className="title">Then the notices get rewritten</Heading>
         <Text as="p" display="block">
