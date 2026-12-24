@@ -1,0 +1,174 @@
+{
+ "items": [
+  {
+   "@id": "http://data.food.gov.uk/food-alerts/id/FSA-FAFA-04-2026",
+   "notation": "FSA-FAFA-04-2026",
+   "title": "Food Alert \"For Action\": To Food Businesses and Consumers who have purchased and sold Bad Manners Vodka",
+   "description": "All Bad Manners Vodka should be removed from sale and not consumed because it may contain Isopropyl alcohol making it unsafe to drink.\n\nFood businesses and consumers should be aware that all Bad Manners Vodka is unsafe to drink and should be withdrawn from the market and recalled from consumers because it may contain isopropyl alcohol, an industrial solvent that is not intended for human consumption. \n\nAs all best before dates and bottle sizes are affected, no bottle of this product should be assumed to be safe and therefore should not be consumed.",
+   "created": "2026-12-22",
+   "modified": "2026-12-23T09:12:48.934Z",
+   "type": [
+    "http://data.food.gov.uk/food-alerts/def/Alert",
+    "http://data.food.gov.uk/food-alerts/def/FAFA"
+   ],
+   "SMStext": "Food Alert \"For Action\": To: Food Businesses and Consumers who have purchased and sold Bad Manners Vodka https://bit.ly/3YIlet8",
+   "twitterText": "Food Alert \"For Action\": To: Food Businesses and Consumers who have purchased and sold Bad Manners Vodka #FoodAlert https://alerts.food.gov.uk/news-alerts/alert/fsa-fafa-04-2026",
+   "shortTitle": "Bad Manners Vodka should not be consumed",
+   "alertURL": "https://alerts.food.gov.uk/news-alerts/alert/fsa-fafa-04-2026",
+   "shortURL": "https://bit.ly/3YIlet8",
+   "actionTaken": "We are asking enforcement authorities to ensure that businesses who have received the affected product take action to ensure it is withdrawn from the market and, where there have been retail sales, recalled.",
+   "consumerAdvice": "If you have bought the above product, do not drink it. Instead, dispose of it at home. Do not return the product to the place where you purchased it. Instead it should be disposed of safely by emptying the contents and placing the bottles into your refuse or recycling bins. \n\nIf you are experiencing symptoms after consuming the Bad Manners Vodka and are concerned, contact the NHS on 111.",
+   "relatedMedia": [
+    {
+     "@id": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-FAFA-04-2026/FAFA-Bad-Manners-Vodka.pdf",
+     "title": "Product image: Bad Manners Vodka"
+    }
+   ],
+   "problem": [
+    {
+     "@id": "http://data.food.gov.uk/food-alerts/id/FSA-FAFA-04-2026/problem/0",
+     "riskStatement": "Bad Manners Vodka may contain Isopropyl alcohol, an industrial solvent that is not intended for human consumption and is not safe to drink.\nDrinking the product could lead to Isopropyl alcohol poisoning, which may cause nausea, vomiting, headache and dizziness and, in extreme cases, can be fatal."
+    }
+   ],
+   "productDetails": [
+    {
+     "@id": "http://data.food.gov.uk/food-alerts/id/FSA-FAFA-04-2026/productDetails/0",
+     "productName": "Bad Manners Vodka",
+     "packSizeDescription": "All bottle sizes",
+     "batchDescription": [
+      {
+       "@id": "http://data.food.gov.uk/food-alerts/id/FSA-FAFA-04-2026/productDetails/0/batch/0",
+       "bestBeforeDescription": "All dates"
+      }
+     ]
+    }
+   ],
+   "status": {
+    "@id": "http://data.food.gov.uk/codes/alerts/def/status/published",
+    "label": "Published"
+   }
+  },
+  {
+   "@id": "http://data.food.gov.uk/food-alerts/id/FSA-AA-61-2018-update-1",
+   "notation": "FSA-AA-61-2018-update-1",
+   "title": "Clayton Park Bakery recalls various bakery products because they contain barley",
+   "description": "Clayton Park Bakery Ltd is recalling various bakery products because they contain undeclared barley which is not mentioned on the label. This means the products are a possible health risk for anyone with an allergy or intolerance to barley or gluten.\nThis update includes one additional product that is part of the recall.",
+   "created": "2018-08-23",
+   "modified": "2018-08-23T15:31:50.095Z",
+   "type": [
+    "http://data.food.gov.uk/food-alerts/def/AA",
+    "http://data.food.gov.uk/food-alerts/def/Alert"
+   ],
+   "previousAlert": "http://data.food.gov.uk/food-alerts/id/FSA-AA-61-2018",
+   "reportingBusiness": {
+    "commonName": "Clayton Park Bakery"
+   },
+   "otherBusiness": {
+    "commonName": "Clayton Park Bakery Ltd"
+   },
+   "SMStext": "Clayton Park Bakery recalls various bakery products because they contain barley http://bit.ly/2o2F5i9",
+   "twitterText": "Clayton Park Bakery recalls various bakery products because they contain barley #FoodAllergy http://bit.ly/2o2F5i9",
+   "shortTitle": "Clayton Park Bakery recalls various bakery products",
+   "alertURL": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-61-2018-update-1",
+   "shortURL": "http://bit.ly/2o2F5i9",
+   "actionTaken": "Clayton Park Bakery Ltd is recalling products from customers and has been advised to contact the relevant allergy support organisations, which will tell their members about the recall. The company has also issued a point-of-sale notice to its customers. These notices explain to customers why the products are being recalled and tell them what to do if they have bought the products. Please see the attached notice.",
+   "consumerAdvice": "If you have bought any of the products and have an allergy or intolerance to barley or gluten, do not eat them. Instead return the product to the store from where it was bought for a full refund.",
+   "relatedMedia": [
+    {
+     "@id": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-61-2018-update-1/Customer-notice-Clayton-Park-Bakery.pdf",
+     "title": "Customer notice: Clayton Park Bakery small brown rolls"
+    }
+   ],
+   "problem": [
+    {
+     "@id": "http://data.food.gov.uk/food-alerts/id/FSA-AA-61-2018-update-1/problem/0",
+     "riskStatement": "Barley (gluten)\nThe products contain barley making them a possible health risk for anyone with an allergy or intolerance to barley or gluten.",
+     "allergen": [
+      {
+       "@id": "http://data.food.gov.uk/codes/alerts/def/allergen/barley",
+       "label": "Barley",
+       "notation": "barley",
+       "riskStatement": "This product contains Barley making it a possible health risk for anyone with an allergy or intolerance to barley or gluten",
+       "type": [
+        "http://data.food.gov.uk/food-alerts/def/Allergen",
+        "http://www.w3.org/2004/02/skos/core#Concept"
+       ],
+       "prefLabel": "Barley",
+       "broader": "http://data.food.gov.uk/codes/alerts/def/allergen/gluten",
+       "inScheme": "http://data.food.gov.uk/codes/alerts/def/allergen",
+       "relatedFoodTypes": "http://data.food.gov.uk/codes/foodtype/id/A0D9Y"
+      },
+      {
+       "@id": "http://data.food.gov.uk/codes/alerts/def/allergen/gluten",
+       "label": "Gluten",
+       "notation": "gluten",
+       "riskStatement": "This product contains Gluten making it a possible health risk for anyone with an allergy or intolerance to gluten",
+       "type": [
+        "http://data.food.gov.uk/food-alerts/def/Allergen",
+        "http://www.w3.org/2004/02/skos/core#Concept"
+       ],
+       "prefLabel": "Gluten",
+       "altLabel": "Cereals containing gluten",
+       "narrower": [
+        "http://data.food.gov.uk/codes/alerts/def/allergen/barley",
+        "http://data.food.gov.uk/codes/alerts/def/allergen/oats",
+        "http://data.food.gov.uk/codes/alerts/def/allergen/rye",
+        "http://data.food.gov.uk/codes/alerts/def/allergen/wheat"
+       ],
+       "topConceptOf": "http://data.food.gov.uk/codes/alerts/def/allergen",
+       "inScheme": "http://data.food.gov.uk/codes/alerts/def/allergen",
+       "description": "Cereals containing gluten - Wheat (such as spelt and Khorasan wheat/Kamut), rye, barley and oats is often found in foods containing flour, such as some types of baking powder, batter, breadcrumbs, bread, cakes, couscous, meat products, pasta, pastry, sauces, soups and fried foods which are dusted with flour"
+      }
+     ]
+    }
+   ],
+   "productDetails": [
+    {
+     "@id": "http://data.food.gov.uk/food-alerts/id/FSA-AA-61-2018-update-1/productDetails/0",
+     "productName": "Small Brown Rolls",
+     "packSizeDescription": "6",
+     "batchDescription": [
+      {
+       "@id": "http://data.food.gov.uk/food-alerts/id/FSA-AA-61-2018-update-1/productDetails/0/batch/0",
+       "bestBeforeDescription": "22 to 27 August 2018"
+      }
+     ]
+    }
+   ],
+   "status": {
+    "@id": "http://data.food.gov.uk/codes/alerts/def/status/published",
+    "label": "Published"
+   },
+   "country": [
+    {
+     "@id": "http://data.food.gov.uk/codes/geographies/countries/GB-ENG",
+     "label": [
+      "England",
+      "England"
+     ],
+     "type": [
+      "http://www.w3.org/2004/02/skos/core#Concept"
+     ],
+     "seeAlso": "http://statistics.data.gov.uk/id/statistical-geography/E92000001",
+     "description": "England (GB-ENG) - Unitied Kingdom Country: England",
+     "broader": "http://data.food.gov.uk/codes/geographies/countries/other",
+     "inScheme": "http://data.food.gov.uk/codes/geographies/countries"
+    },
+    {
+     "@id": "http://data.food.gov.uk/codes/geographies/countries/GB-WLS",
+     "label": [
+      "Wales",
+      "Wales"
+     ],
+     "type": [
+      "http://www.w3.org/2004/02/skos/core#Concept"
+     ],
+     "seeAlso": "http://statistics.data.gov.uk/id/statistical-geography/W92000004",
+     "description": "Wales (GB-WLS) - Unitied Kingdom Country: Wales",
+     "broader": "http://data.food.gov.uk/codes/geographies/countries/other",
+     "inScheme": "http://data.food.gov.uk/codes/geographies/countries"
+    }
+   ]
+  }
+ ]
+}

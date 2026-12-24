@@ -140,3 +140,44 @@ def test_india_layout_change_is_an_error(old, new):
     assert old in page
     with pytest.raises(SourceError):
         SOURCES["india_bis_recalls"].parse(page.replace(old, new).encode())
+
+
+def test_france_merges_the_rows_of_one_notice():
+    source = SOURCES["france_rappelconso"]
+    rows = json.loads((FIXTURES / "france_rappelconso.json").read_bytes())
+    several, without_barcode = load("france_rappelconso")
+    assert len(rows) == 3
+    assert len(several.fields["barcodes"]) == 2 and several.fields["publisher_version"] > 1
+    assert without_barcode.fields["barcodes"] == []
+    # The order of the rows must not look like an edit.
+    assert source.parse(json.dumps(rows[::-1]).encode())[-1]["gtin"] == several.fields["barcodes"]
+
+
+def test_uk_food_fields():
+    vodka, update = load("uk_food_alerts")
+    assert vodka.native_id == "FSA-FAFA-04-2026"
+    assert vodka.published_at == datetime(2026, 12, 22, tzinfo=UTC)
+    assert vodka.fields["category"] == "food alert for action"
+    assert update.fields["allergens"] and update.fields["related_notice_urls"]
+
+
+def test_fda_fields():
+    first, ongoing = load("us_fda_food")
+    assert first.native_id == "F-0276-2017"
+    assert first.published_at == datetime(2016, 11, 2, tzinfo=UTC)
+    assert first.fields["recall_started"] == "2016-08-08"
+    assert first.fields["barcodes"] == ["632687615989"]
+    assert ongoing.fields["status"] == "Ongoing"
+
+
+def test_uk_food_list_order_is_not_an_edit():
+    parse = SOURCES["uk_food_alerts"].parse
+    names = [{"commonName": "Asda"}, {"commonName": "Tesco"}]
+    bodies = [json.dumps({"items": [{"notation": "1", "otherBusiness": order}]}) for order in (names, names[::-1])]
+    assert parse(bodies[0].encode()) == parse(bodies[1].encode())
+
+
+@pytest.mark.parametrize("name", ["uk_food_alerts", "us_fda_food", "france_rappelconso"])
+def test_an_error_page_is_not_data(name):
+    with pytest.raises(SourceError):
+        SOURCES[name].parse(b"<html>Service unavailable</html>")
