@@ -6,6 +6,8 @@ Built with Python, DuckDB and Parquet on open data from the US Consumer Product 
 
 > **What it's for:** a base for studying how official records change. Compare recall timing between countries, find notices that were edited without a new date, or build a model using only what was known on a given day.
 
+**Live demo:** [halcyonvector.github.io/Open-Gov-Data-Layer](https://halcyonvector.github.io/Open-Gov-Data-Layer/)
+
 **Live dataset, updated daily:** [Sagnik606/open-gov-data-layer on Hugging Face](https://huggingface.co/datasets/Sagnik606/open-gov-data-layer)
 
 ![Shop shelves filled with recalled products cut out of their official photos, each with a yellow tag naming it, under a red sign reading Everything on these shelves was recalled](docs/screenshots/shop.jpg)
