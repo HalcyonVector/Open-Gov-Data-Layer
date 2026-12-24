@@ -1,0 +1,62 @@
+name: Publish the web page
+
+on:
+  workflow_run:
+    workflows: [Collect daily sources]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [web/**, analysis/build_site.py, analysis/evidence/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Stays idle until GitHub Pages is switched on for the repository.
+    if: github.event.repository.has_pages && vars.OGDL_HF_REPO != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OGDL_HF_REPO: ${{ vars.OGDL_HF_REPO }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --no-dev
+      - name: Get the published history
+        run: uv run --no-sync ogdl pull
+      - name: Write the page's data
+        run: uv run --no-sync python -m analysis.build_site
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -5,6 +5,9 @@ Run after `ogdl collect`:  python analysis/findings.py
 
 import json
 from pathlib import Path
+from statistics import median
+
+from build_site import CODES, fda_delay, pairs
 
 from ogdl.config import data_dir
 from ogdl.query import Layer
@@ -112,6 +115,9 @@ QUESTIONS = {
         SELECT regexp_extract(payload->>'category', '[0-9]{3,5}') AS standard, count(*) AS recalls,
                any_value(payload->'product_names'->>0) AS example FROM history
         WHERE valid_to IS NULL AND source = 'india_bis_recalls' GROUP BY 1 ORDER BY 2 DESC LIMIT 6""",
+    "French notices by the publisher's own version number": """
+        SELECT payload->>'publisher_version' AS version, count(*) AS notices FROM history
+        WHERE valid_to IS NULL AND source = 'france_rappelconso' GROUP BY 1 ORDER BY 1""",
     "Versions seen by this layer": """
         SELECT source, count(*) AS versions, count(DISTINCT record_id) AS records FROM history GROUP BY 1 ORDER BY 1""",
 }
@@ -122,6 +128,20 @@ def print_changes(layer: Layer) -> None:
     print("\nEdits and removals seen by this layer\n  source | change | count | silent")
     for row in layer.changes("recalls", limit=1)["summary"] or ["none yet"]:
         print("  " + (" | ".join(str(v) for v in row.values()) if isinstance(row, dict) else row))
+
+
+def print_comparisons(con) -> None:
+    """The comparisons that the web page also shows, from the same functions."""
+    con.execute(CODES)
+    matched = pairs(con)
+    print(
+        "\nUK and French notices with a shared barcode\n  matched | France first | UK first | median days apart\n  "
+        f"{len(matched)} | {sum(p['days'] < 0 for p in matched)} | {sum(p['days'] > 0 for p in matched)}"
+        f" | {median(abs(p['days']) for p in matched)}"
+    )
+    print("\nMedian days from the start of a US food recall to its published report\n  year | days")
+    for year, days in fda_delay(con):
+        print(f"  {year} | {days:.0f}")
 
 
 def print_evidence() -> None:
@@ -148,6 +168,7 @@ def main() -> None:
             print(f"\n{question}\n  " + " | ".join(table.column_names))
             for row in table.to_pylist():
                 print("  " + " | ".join(str(v) for v in row.values()))
+        print_comparisons(con)
     print_changes(Layer(store))
     print_evidence()
 
