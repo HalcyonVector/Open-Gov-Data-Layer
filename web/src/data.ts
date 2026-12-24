@@ -7,7 +7,13 @@ export interface Holding {
   id: string; name: string; agency: string; total: number; undated: number; years: [number, number][]; home: string;
 }
 export interface Pair {title: string; uk: string; fr: string; days: number; url: string; fr_url: string}
+export interface Good {
+  id: string; day: string; name: string; aisle: string; hazard: string; injuries: string; remedy: string;
+  units: string; url: string; file: string; w: number; h: number; cut: boolean;
+}
 export interface Results {
+  shelf: Good[];
+  aisles: [name: string, count: number][];
   built: string;
   candles: {
     before: string; after: string; same_as_lighters: boolean; units: string; hazard: string; url: string;

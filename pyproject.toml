@@ -25,6 +25,9 @@ ogdl = "ogdl.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=9", "ruff>=0.17"]
+site = [
+    "pillow>=12",
+]
 
 [build-system]
 requires = ["hatchling"]

@@ -25,7 +25,7 @@ export function Footer({data}: {data: Results}) {
     <footer className="footer">
       <div className="footer-columns">
         <Column title="About">
-          <p>A daily record of government recall notices that keeps what each one said before it was edited.</p>
+          <p>A daily record of government recall notices that keeps what each one said before it was edited. Photos come from the US CPSC notices they link to.</p>
           <p>This is a student project, not linked to any government. An edited notice is not evidence of wrongdoing.</p>
           <p>Changes are seen at most once a day, so an edit undone within a day is missed.</p>
           <p><Out href={REPOSITORY}>Source code</Out></p>

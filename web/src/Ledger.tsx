@@ -24,7 +24,7 @@ export function Ledger({pairs}: {pairs: Results['pairs']}) {
           Most UK notices give no usable barcode, so many shared products are missing. A later notice can also mean the product reached that country later.
         </Text>
       </div>
-      <div>
+      <div className="receipt">
         <table>
           <thead><tr><th scope="col">Product</th><th scope="col">France</th><th scope="col">United Kingdom</th><th scope="col">Days apart</th></tr></thead>
           <tbody>

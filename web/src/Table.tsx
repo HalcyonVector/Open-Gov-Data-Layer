@@ -45,15 +45,15 @@ export function Table({data}: {data: Results}) {
     if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView();
   };
   return (
-    <section className="table" data-started={hasStarted || undefined}>
+    <section className="table" id="edits" data-started={hasStarted || undefined}>
       <div className="intro">
-        <Heading level={1} className="title">Two versions of one recall notice, laid on top of each other</Heading>
+        <Heading level={2} className="title">Then the notices get rewritten</Heading>
         <Text as="p" display="block">
-          Governments rewrite recall notices after publishing them. Words in both versions print black. <span className="cut">Red</span> words were removed. <span className="added">Blue</span> words were added.
+          Here are the old and new versions of one notice, laid on top of each other. Words in both print black. <span className="cut">Red</span> words were removed. <span className="added">Blue</span> words were added.
         </Text>
         <Slider label="Pull the sheets apart" value={pull} onChange={(value: number) => setPull(value)} valueDisplay="none" />
-        <nav className="edits" id="edits" aria-label="Edited notices">
-          <Heading level={2} className="small-title">Edits caught since 23 December 2026</Heading>
+        <nav className="edits" aria-label="Edited notices">
+          <Heading level={3} className="small-title">Edits caught since 23 December 2026</Heading>
           <ol>
             {data.edits.slice(0, isAll ? undefined : LISTED).map((e, i) => (
               <li key={i}>

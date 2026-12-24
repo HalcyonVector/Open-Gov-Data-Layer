@@ -6,7 +6,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: [web/**, analysis/build_site.py, analysis/evidence/**, .github/workflows/pages.yml]
+    paths: [web/**, analysis/build_site.py, analysis/photos.py, analysis/evidence/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
     # Stays idle until GitHub Pages is switched on for the repository.
     if: github.event.repository.has_pages && vars.OGDL_HF_REPO != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       OGDL_HF_REPO: ${{ vars.OGDL_HF_REPO }}
     steps:
@@ -29,9 +29,15 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
-      - run: uv sync --locked --no-dev
+      - run: uv sync --locked --no-dev --group site
       - name: Get the published history
         run: uv run --no-sync ogdl pull
+      - name: Reuse the product photos cut out on earlier days
+        uses: actions/cache@v6
+        with:
+          path: web/public/photos
+          key: photos-${{ github.run_id }}
+          restore-keys: photos-
       - name: Write the page's data
         run: uv run --no-sync python -m analysis.build_site
       - uses: actions/setup-node@v7

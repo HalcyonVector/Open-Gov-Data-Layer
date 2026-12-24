@@ -35,6 +35,8 @@ CANDLES, LIGHTERS = "cpsc_recalls:6277", "cpsc_recalls:6276"
 CONTEXT_WORDS = 6
 #: Longer cut or added passages are shortened in the middle.
 LONGEST_PASSAGE = 24
+#: Products written into the page itself; the rest load after it.
+FIRST_SHELVES = 48
 #: Fields that only record the edit itself.
 BOOKKEEPING = {"LastPublishDate", "public_timestamp", "modified", "numero_version"}
 
@@ -206,6 +208,64 @@ def fda_delay(con: Any) -> list[list[float]]:
     return [list(row) for row in con.execute(query).fetchall()]
 
 
+#: Aisles of the shop, by the words that name a danger. The danger named first decides.
+AISLES = {
+    "Fire and burns": r"fire|burn|ignit|overheat|explo|smoke|scald",
+    "Swallowing and poison": r"ingest|swallow|poison|toxic|lead ",
+    "Choking and trapping": r"chok|suffoc|asphyx|strang|entrap|breathing|obstruct",
+    "Falls and crashes": r"fall|tip-over|tip over|crash|collaps|collision",
+    "Drowning": r"drown",
+    "Cuts and shocks": r"lacerat|cut |amputat|shock|electrocut|impact|projectile",
+}
+
+
+def aisle(hazard: str) -> str:
+    """The danger a notice names first, looking at what the product poses before how it fails."""
+    text = hazard.lower()
+    for part in (text.partition("posing")[2], text):
+        found = [(m.start(), name) for name, words in AISLES.items() if (m := re.search(words, part))]
+        if found:
+            return min(found)[1]
+    return "Other dangers"
+
+
+def shelf(con: Any, now: datetime) -> list[dict[str, Any]]:
+    """The past year's US product recalls that come with a photo."""
+    query = """
+        SELECT native_id, published_at::DATE::VARCHAR, payload->'original' FROM history
+        WHERE valid_to IS NULL AND source = 'cpsc_recalls' AND published_at >= ?
+          AND json_array_length(payload->'original'->'Images') > 0 ORDER BY published_at DESC, native_id"""
+    items = []
+    for native_id, day, original in con.execute(query, [now - timedelta(days=365)]).fetchall():
+        record = json.loads(original)
+        first = {k: plain((record[k] or [{}])[0].get("Name")) for k in ("Products", "Hazards", "Injuries", "Remedies")}
+        units = plain((record["Products"] or [{}])[0].get("NumberOfUnits"))
+        items.append(
+            {
+                "id": native_id, "day": day, "name": first["Products"] or plain(record["Title"]),
+                "aisle": aisle(first["Hazards"]), "hazard": first["Hazards"], "injuries": first["Injuries"],
+                "remedy": first["Remedies"], "units": units, "url": record["URL"], "photo": record["Images"][0]["URL"],
+            }
+        )  # fmt: skip
+    return items
+
+
+def stock(items: list[dict[str, Any]], photos: dict[str, dict]) -> list[dict[str, Any]]:
+    """Add the prepared photos, with a full picture after every three cut-out products while both last.
+
+    The most colourful products fill the first shelves, because a shop dresses its window. The rest are newest first.
+    """
+    ready = [item | photos[item["photo"]] for item in items if item["photo"] in photos]
+    window = {id(item) for item in sorted(ready, key=lambda item: -item["vivid"])[:FIRST_SHELVES]}
+    ready.sort(key=lambda item: id(item) not in window)
+    cuts, prints = ([i for i in ready if i["cut"] is kind] for kind in (True, False))
+    mixed = []
+    while cuts or prints:
+        mixed += cuts[:3] + prints[:1]
+        cuts, prints = cuts[3:], prints[1:]
+    return [{k: v for k, v in item.items() if k not in ("photo", "vivid")} for item in mixed]
+
+
 def recent(con: Any, now: datetime) -> dict[str, Any]:
     query = """
         SELECT source, payload->>'title', coalesce(published_at::DATE, try_cast(payload->>'last_updated' AS DATE)) AS d,
@@ -226,7 +286,7 @@ def recent(con: Any, now: datetime) -> dict[str, Any]:
     return {"since": str(since), "sources": [NAMES[s][0] for s in order], "rows": rows}
 
 
-def build(store: Store, now: datetime) -> tuple[dict[str, Any], dict[str, Any]]:
+def build(store: Store, now: datetime) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]]]:
     layer = Layer(store)
     checked = max(f.fetched_at for f in store.fetches("cpsc_recalls") if f.status == "ok")
     with store.connect("recalls") as con:
@@ -241,13 +301,22 @@ def build(store: Store, now: datetime) -> tuple[dict[str, Any], dict[str, Any]]:
             "fda_delay": fda_delay(con),
             "recent": {"since": search["since"], "count": len(search["rows"])},
         }
-    return page, search
+        items = shelf(con, now)
+    return page, search, items
 
 
 def main() -> None:
-    page, search = build(Store(data_dir()), datetime.now(UTC))
+    # Pillow is only installed for building the page, so it is not needed to import this module.
+    from analysis.photos import prepare_all
+
+    page, search, items = build(Store(data_dir()), datetime.now(UTC))
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, content in (("data.json", page), ("recent.json", search)):
+    photos = prepare_all([item["photo"] for item in items], OUT / "photos")
+    goods = stock(items, photos)
+    page["shelf"] = goods[:FIRST_SHELVES]
+    page["aisles"] = [[name, sum(g["aisle"] == name for g in goods)] for name in [*AISLES, "Other dangers"]]
+    print(f"{len(goods)} of {len(items)} products have a usable photo")
+    for name, content in (("data.json", page), ("recent.json", search), ("shelf.json", goods)):
         text = json.dumps(content, ensure_ascii=False, separators=(",", ":"))
         (OUT / name).write_text(text, encoding="utf-8", newline="\n")
         print(f"{name}: {len(text) / 1000:.0f} kB")

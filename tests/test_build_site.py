@@ -1,4 +1,4 @@
-from analysis.build_site import NAMES, compare, edit, plain
+from analysis.build_site import NAMES, aisle, compare, edit, plain, stock
 from ogdl.sources import SOURCES
 
 
@@ -47,3 +47,17 @@ def test_an_edit_lists_the_contact_line_right_after_the_description():
 
 def test_every_recall_source_has_a_name_on_the_page():
     assert set(NAMES) == {name for name, source in SOURCES.items() if source.table == "recalls"}
+
+
+def test_aisle_follows_the_danger_and_not_the_cause():
+    assert aisle("The battery can overheat, posing a fall hazard and burns.") == "Falls and crashes"
+    assert aisle("The candles can burn with a high flame.") == "Fire and burns"
+    assert aisle("The label is wrong.") == "Other dangers"
+
+
+def test_stock_leaves_out_products_without_a_photo_and_keeps_the_rest():
+    items = [{"id": str(i), "photo": f"p{i}"} for i in range(7)]
+    photos = {f"p{i}": {"file": f"{i}.webp", "cut": i < 4, "vivid": 0.5} for i in range(6)}
+    goods = stock(items, photos)
+    assert [g["id"] for g in goods] == ["0", "1", "2", "4", "3", "5"]
+    assert "photo" not in goods[0]

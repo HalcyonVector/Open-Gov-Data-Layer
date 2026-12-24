@@ -8,9 +8,9 @@ Built with Python, DuckDB and Parquet on open data from the US Consumer Product 
 
 **Live dataset, updated daily:** [Sagnik606/open-gov-data-layer on Hugging Face](https://huggingface.co/datasets/Sagnik606/open-gov-data-layer)
 
-![Two versions of a 1999 candle recall laid over each other: removed words in red, added words in blue, unchanged words in black, with a note that the new phone number belongs to another company](docs/screenshots/overlaid-notice.jpg)
+![Shop shelves filled with recalled products cut out of their official photos, each with a yellow tag naming it, under a red sign reading Everything on these shelves was recalled](docs/screenshots/shop.jpg)
 
-![All 96,721 notices drawn as a sheet of microfiche, one row per source and one frame per year, with one line of print per hundred notices](docs/screenshots/archive.jpg)
+![Two versions of a 1999 candle recall laid over each other: removed words in red, added words in blue, unchanged words in black, with a note that the new phone number belongs to another company](docs/screenshots/overlaid-notice.jpg)
 
 ---
 
@@ -79,10 +79,11 @@ This looks like old press releases being converted to the current format, not a 
 
 ### Web page
 
+- Shows the past year's US product recalls as a shop: real products, cut out of the photos in their notices, on shelves sorted by danger. Opening one gives the danger, reported injuries, number sold and what to do
+- Searches the shelves and the past year's notices from the other countries at the same time
 - Lays both versions of an edited notice over each other, the old one in red ink and the new one in blue. Words in both turn black, so only the edits keep a colour. A slider pulls the two sheets apart
-- Draws the whole archive as a sheet of microfiche, by source and year
+- Draws the whole archive as marks on one sheet, by source and year
 - Lists the products recalled in both France and the UK, with both dates
-- Searches the past year's notices by product or hazard, with a link to each official notice
 
 ### Provenance
 
@@ -123,6 +124,7 @@ Contains information licensed under the Open Government Licence - Canada. Contai
 - Indian recalls have no identifier and their row numbers shift when one is added, so each is identified by the address of its recall order. One order date of 01-01-1970, a blank date shown wrongly, is treated as missing.
 - France publishes one row per barcode, so rows are merged into one record per notice. French titles are kept in French.
 - The UK food feed lists related businesses in a random order each time. They are sorted before comparison, or every download would look like an edit.
+- Each US product is placed by the first danger its notice names. This is a word match, so a notice that names several dangers appears under one only.
 - Zero-width characters are stripped from Canadian titles, and the `--` placeholder is treated as missing.
 - CPSC sometimes answers with a success code and a fake recall whose title is a database error. Those responses are rejected and retried.
 
@@ -136,7 +138,7 @@ Contains information licensed under the Open Government Licence - Canada. Contai
 | Storage | Parquet (pyarrow), zstandard |
 | Analysis | DuckDB |
 | Access | FastAPI, MCP Python SDK |
-| Web page | React 19, Astryx, Vite, TypeScript |
+| Web page | React 19, Astryx, Vite, TypeScript, Pillow for the product photos |
 | Automation | GitHub Actions, GitHub Pages, Hugging Face Datasets |
 | Quality | pytest, ruff, uv |
 
@@ -171,7 +173,7 @@ OGDL_HF_REPO=Sagnik606/open-gov-data-layer uv run ogdl pull
 To open the web page:
 
 ```bash
-uv run python -m analysis.build_site   # writes the page's data from data/
+uv run --group site python -m analysis.build_site   # writes the page's data and photos; the first run takes several minutes
 cd web
 npm ci
 npm run build
@@ -220,6 +222,7 @@ ogdl/
 analysis/
   findings.py       the queries behind the Findings section
   build_site.py     writes the data behind the web page
+  photos.py         downloads recall photos and cuts out the products
   weekly_report.py  writes weekly.md, the list of recent edits and removals
   evidence/         saved before and after versions of edited notices
 web/                the page that shows the edits, built with React
@@ -257,7 +260,7 @@ flowchart LR
 
 **Automation.** A daily GitHub Actions job restores the published tables, collects, and uploads the new files to a Hugging Face dataset. It stays off until the repository variable `OGDL_HF_REPO` and the secret `HF_TOKEN` are set. Set the variable `OGDL_CONTACT` to an address that publishers can write to; it is sent in the User-Agent.
 
-**Web page.** The page is static. After each daily collection a job restores the published history, writes two JSON files from it and rebuilds the page. The search list is downloaded only when a visitor starts to search.
+**Web page.** The page is static. After each daily collection a job restores the published history, writes the page data from it and rebuilds the page. Product photos are downloaded once from the notices, shrunk and kept between builds. The other countries' notices are downloaded only when a visitor searches.
 
 **Weekly report.** Every Monday a second job writes [analysis/weekly.md](analysis/weekly.md), a list of the notices edited or removed in the past week, and commits it. The regular commit also keeps GitHub from pausing the schedules, which it does after 60 days without repository activity.
 
@@ -272,7 +275,7 @@ uv run pytest
 uv run ruff check .
 ```
 
-The tests use saved sample responses and a simulated publisher, and make no network requests. They cover edits, deletions, restored records, truncated downloads, outdated cached copies, retries, past states, citations on every endpoint, the MCP tools, the word-by-word comparison shown on the web page, and rebuilding identical tables from the raw files.
+The tests use saved sample responses and a simulated publisher, and make no network requests. They cover edits, deletions, restored records, truncated downloads, outdated cached copies, retries, past states, citations on every endpoint, the MCP tools, the word-by-word comparison and photo cutting behind the web page, and rebuilding identical tables from the raw files.
 
 ---
 
@@ -287,6 +290,7 @@ The tests use saved sample responses and a simulated publisher, and make no netw
 - The Indian source reads a web page. If its columns change, collection from it stops with an error until the code is updated.
 - UK brands, models and barcodes are missing where a notice words its headings differently.
 - The France and UK comparison depends on barcodes. A few codes are placeholders or reused, so any match should be read with both notices open.
+- The shelves hold only US consumer products, because nearly all of those notices carry a photo. White products on a white backdrop can lose a part when they are cut out.
 - French notices are searchable only in French.
 - India's food recalls are missing. The food regulator's site encrypts the data behind its public list, so there is no open feed to collect.
 - EU coverage starts in December 2025, although reports exist back to 2005.
