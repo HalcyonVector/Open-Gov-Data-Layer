@@ -1,0 +1,292 @@
+/* The archive as microfiche */
+.film-section {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  gap: var(--spacing-8);
+}
+.film {
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 4px;
+  box-shadow: 0 8px 0 var(--shade);
+  padding: clamp(1rem, 2.2vw, 2rem);
+}
+.film-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-1) var(--gap);
+  padding-bottom: var(--spacing-4);
+}
+.film-title span {
+  color: var(--quiet);
+}
+.reel {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: var(--gap);
+  border-top: 1px solid var(--text);
+}
+.reel-name {
+  padding-block: var(--spacing-2) var(--spacing-4);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.reel-name span {
+  display: block;
+  font-family: var(--typed);
+  font-variant-numeric: tabular-nums;
+}
+.frames {
+  display: grid;
+}
+.frames i {
+  display: grid;
+  align-content: start;
+  padding: var(--spacing-2) 2px;
+  border-left: 1px solid var(--color-border);
+}
+.frames i:last-child {
+  border-right: 1px solid var(--color-border);
+}
+.frames b {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 12px, var(--paper) 12px 16px) right / 40%
+      100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--text) 0 2px, transparent 2px 4px);
+}
+.film-years {
+  position: relative;
+  display: block;
+  block-size: 1.5rem;
+  margin-left: calc(13.5rem + var(--gap));
+  border-top: 1px solid var(--text);
+  font-family: var(--typed);
+}
+.film-years span {
+  position: absolute;
+  top: var(--spacing-1);
+}
+.film-years span:last-child {
+  right: 0;
+}
+.readings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-5) var(--gap);
+}
+.readings b,
+.margin-note b {
+  font-weight: 650;
+}
+
+/* Matched pairs */
+.ledger-text {
+  display: grid;
+  gap: var(--spacing-4);
+}
+.receipt {
+  box-sizing: border-box;
+  padding: 2.5rem clamp(1rem, 2.5vw, 2.25rem) 3rem;
+  background: var(--paper);
+  color: var(--text);
+  --teeth:
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 0 / 20px 10px repeat-x,
+    conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 100% / 20px 10px repeat-x,
+    linear-gradient(#000 0 0) 0 50% / 100% calc(100% - 19px) no-repeat;
+  mask: var(--teeth);
+}
+.ledger table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--typed);
+  font-size: 1rem;
+  line-height: 1.35;
+  margin-bottom: var(--spacing-5);
+}
+.ledger th,
+.ledger td {
+  padding: var(--spacing-2) var(--spacing-4) var(--spacing-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+.ledger thead th {
+  font-family: var(--font-family-body);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  border-bottom-color: var(--text);
+}
+.ledger td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}
+.ledger td[data-first] {
+  color: var(--text);
+  font-weight: 700;
+}
+.ledger td:last-child,
+.ledger thead th:last-child {
+  text-align: right;
+  padding-right: 0;
+  color: var(--text);
+}
+
+/* Footer */
+.footer {
+  box-sizing: border-box;
+  padding: clamp(2.5rem, 5vw, 4rem) max(var(--gutter), calc((100% - 1420px) / 2)) var(--spacing-8);
+  background: var(--text);
+  color: var(--cream);
+  font-size: 0.9688rem;
+}
+.footer-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--gap);
+  padding-bottom: var(--spacing-8);
+}
+.footer-column {
+  display: grid;
+  gap: var(--spacing-3);
+  align-content: start;
+}
+.footer .small-title {
+  color: var(--tag);
+}
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2) var(--spacing-8);
+  padding-top: var(--spacing-5);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1080px) {
+  .table,
+  .ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro {
+    display: contents;
+  }
+  .table {
+    gap: var(--spacing-5);
+  }
+  .edits {
+    order: 3;
+  }
+}
+@media (max-width: 760px) {
+  .sheet {
+    --sheet-width: 100%;
+    font-size: 0.9375rem;
+  }
+  /* No margin beside a full-width sheet, so the note goes under its field */
+  .margin-note,
+  .margin-note.room {
+    position: static;
+    display: block;
+    width: auto;
+    margin-top: var(--spacing-3);
+    padding-left: var(--spacing-3);
+    border-left: 2px solid var(--text);
+  }
+  .margin-note::before {
+    display: none;
+  }
+  .margin-note.room {
+    visibility: hidden;
+  }
+  .signs,
+  .label-inner,
+  .elsewhere li,
+  .readings,
+  .footer-columns,
+  .reel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reel {
+    gap: 0;
+  }
+  .reel-name {
+    padding-block: var(--spacing-2) 0;
+  }
+  .reel-name span {
+    display: inline;
+  }
+  .frames i {
+    padding-inline: 1px;
+    border-left: 0;
+  }
+  .film-years {
+    margin-left: 0;
+  }
+  .ledger thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .ledger tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-block: var(--spacing-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .ledger th[scope='row'] {
+    grid-column: 1 / -1;
+  }
+  .ledger tbody th,
+  .ledger tbody td {
+    padding: 2px 0;
+    border: 0;
+    white-space: normal;
+    text-align: left !important;
+  }
+  .ledger td::before {
+    content: attr(data-label) ' ';
+    display: block;
+    font: 400 0.8125rem var(--font-family-body);
+    color: var(--quiet);
+  }
+  .signs {
+    gap: 0;
+  }
+  .aisles {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .aisles button {
+    flex: none;
+  }
+  .spot img {
+    zoom: 0.8;
+  }
+  .label-photo {
+    padding: var(--spacing-5);
+  }
+  .label-photo img {
+    max-height: 14rem;
+  }
+  .label-text {
+    padding: var(--spacing-5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pair .ink,
+  .spot img {
+    animation: none;
+  }
+  .sheet.notes,
+  .shop,
+  .spot img,
+  .aisles button {
+    transition: none;
+  }
+}
