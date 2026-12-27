@@ -1,5 +1,5 @@
-import {defineTheme} from '@astryxdesign/core/theme';
-import {neutralTheme} from '@astryxdesign/theme-neutral';
+import { defineTheme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral';
 
 /**
  * A shop in which everything on the shelves has been recalled: painted walls, cream shelf boards,
@@ -9,9 +9,9 @@ export const noticeTheme = defineTheme({
   name: 'notice',
   extends: neutralTheme,
   typography: {
-    scale: {base: 17, ratio: 1.15},
-    body: {family: 'Gabarito Variable', fallbacks: 'ui-rounded, system-ui, sans-serif'},
-    heading: {family: 'Bagel Fat One', fallbacks: 'ui-rounded, system-ui, sans-serif'},
+    scale: { base: 17, ratio: 1.15 },
+    body: { family: 'Gabarito Variable', fallbacks: 'ui-rounded, system-ui, sans-serif' },
+    heading: { family: 'Bagel Fat One', fallbacks: 'ui-rounded, system-ui, sans-serif' },
   },
   tokens: {
     '--color-background-body': '#0b6557',

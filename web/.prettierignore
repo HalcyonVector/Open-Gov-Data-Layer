@@ -1,0 +1,12 @@
+# Built output, generated themes, saved data and prose are left exactly as written.
+dist/
+public/
+src/themes/notice/notice.css
+src/themes/notice/notice.css.d.ts
+src/themes/notice/notice.d.ts
+src/themes/notice/notice.js
+src/themes/notice/notice.variants.d.ts
+*.d.ts
+*.json
+*.md
+*.html
